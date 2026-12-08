@@ -1,0 +1,15 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ include file="/WEB-INF/views/common/localization.jspf" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<!DOCTYPE html>
+<html lang="${sessionScope.language eq 'ta' ? 'ta' : 'en'}">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title><fmt:message key="page.notifications" bundle="${msg}"/> | HelpDesk</title><link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css"></head>
+<body>
+<header><div class="header-container"><div><div class="brand-title">TechNova Solutions Pvt. Ltd.</div><div class="brand-subtitle"><fmt:message key="notification.title" bundle="${msg}"/></div></div><nav class="top-nav"><a class="nav-link" href="${pageContext.request.contextPath}/engineer/dashboard"><fmt:message key="nav.dashboard" bundle="${msg}"/></a><a class="nav-link" href="${pageContext.request.contextPath}/engineer/tickets"><fmt:message key="engineer.assignedTickets" bundle="${msg}"/></a><a class="nav-link" href="${pageContext.request.contextPath}/engineer/notifications"><fmt:message key="nav.notifications" bundle="${msg}"/></a><a class="nav-link" href="${pageContext.request.contextPath}/engineer/profile"><fmt:message key="nav.profile" bundle="${msg}"/></a><a class="btn btn-secondary" href="${pageContext.request.contextPath}/logout"><fmt:message key="nav.logout" bundle="${msg}"/></a></nav><%@ include file="/WEB-INF/views/common/language-selector.jspf" %></div></header>
+<main class="dashboard-shell"><section class="panel-card"><div class="panel-header"><h1><fmt:message key="notification.title" bundle="${msg}"/></h1><span><fmt:message key="notification.unread" bundle="${msg}"/>: <c:out value="${unreadCount}"/></span></div>
+    <c:choose><c:when test="${not empty notifications}"><ul class="notification-list"><c:forEach var="notification" items="${notifications}"><li class="${notification.read ? 'notification-read' : 'notification-unread'}">
+        <div><strong><c:out value="${notification.type}"/></strong> <span><fmt:message key="${notification.read ? 'common.read' : 'notification.unread'}" bundle="${msg}"/></span><p><c:out value="${notification.message}"/></p><time><c:out value="${notification.createdAt}"/></time></div>
+        <c:if test="${not notification.read}"><form method="post" action="${pageContext.request.contextPath}/engineer/notifications"><input type="hidden" name="csrfToken" value="${fn:escapeXml(csrfToken)}"><input type="hidden" name="action" value="mark-read"><input type="hidden" name="notificationId" value="${fn:escapeXml(notification.id)}"><button class="btn btn-secondary small-btn" type="submit"><fmt:message key="common.markRead" bundle="${msg}"/></button></form></c:if>
+    </li></c:forEach></ul></c:when><c:otherwise><p class="empty-state"><fmt:message key="notification.noItems" bundle="${msg}"/></p></c:otherwise></c:choose>
+</section></main><footer><p><fmt:message key="common.footer" bundle="${msg}"/></p></footer></body></html>

@@ -1,0 +1,10 @@
+<form class="language-switcher" method="post" action="${pageContext.request.contextPath}/language">
+    <input type="hidden" name="csrfToken" value="${csrfToken}">
+    <input type="hidden" name="returnTo" value="<c:out value="${requestScope['jakarta.servlet.forward.request_uri']}"/><c:if test="${not empty requestScope['jakarta.servlet.forward.query_string']}">?<c:out value="${requestScope['jakarta.servlet.forward.query_string']}"/></c:if>">
+    <label for="language"><fmt:message key="language.label" bundle="${msg}"/></label>
+    <select id="language" name="language">
+        <option value="en" ${sessionScope.language eq 'en' or empty sessionScope.language ? 'selected' : ''}><fmt:message key="language.english" bundle="${msg}"/></option>
+        <option value="ta" ${sessionScope.language eq 'ta' ? 'selected' : ''}><fmt:message key="language.tamil" bundle="${msg}"/></option>
+    </select>
+    <button class="btn btn-secondary small-btn" type="submit"><fmt:message key="language.apply" bundle="${msg}"/></button>
+</form>

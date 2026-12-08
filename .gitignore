@@ -1,0 +1,28 @@
+# Maven build outputs
+target/
+*.war
+*.jar
+*.class
+
+# Logs
+*.log
+
+# Sensitive credentials & environment configuration
+.env
+*.local.properties
+
+# If real passwords are kept in db.properties locally:
+# src/main/resources/db.properties
+
+# IDE and Editor files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+target/
+deployment-backup*/
+technova_helpdesk_backup.sql
+src/main/resources/db.properties

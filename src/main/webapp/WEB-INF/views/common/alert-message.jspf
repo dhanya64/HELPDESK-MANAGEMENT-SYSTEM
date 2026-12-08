@@ -1,0 +1,59 @@
+<c:choose>
+    <c:when test="${successMessage eq 'Profile updated successfully.'}">
+        <fmt:message key="profile.updated" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Name is required.'}">
+        <fmt:message key="validation.nameRequired" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Name is required and must not exceed 100 characters.' or errorMessage eq 'Name is required and must be 100 characters or fewer.'}">
+        <fmt:message key="profile.nameInvalid" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Phone number is invalid.'}">
+        <fmt:message key="auth.phoneInvalid" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Phone number must contain 7 to 20 valid characters.'}">
+        <fmt:message key="auth.phoneLength" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Profile could not be updated.' or errorMessage eq 'Unable to update profile.' or errorMessage eq 'Unable to save profile changes.'}">
+        <fmt:message key="profile.updateFailed" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'An unexpected error occurred while updating your profile.'}">
+        <fmt:message key="profile.unexpectedError" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Ticket subject cannot be empty.'}">
+        <fmt:message key="ticket.error.subjectRequired" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Ticket description cannot be empty.'}">
+        <fmt:message key="ticket.error.descriptionRequired" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Office location or cabin number is required.'}">
+        <fmt:message key="ticket.error.locationRequired" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Describe the issue when selecting Other.'}">
+        <fmt:message key="ticket.error.otherDescriptionRequired" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Choose an active ticket category.'}">
+        <fmt:message key="ticket.error.invalidCategory" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Choose a valid ticket priority.'}">
+        <fmt:message key="ticket.error.invalidPriority" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Name must not exceed 100 characters.'}">
+        <fmt:message key="users.error.nameTooLong" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'A valid email address is required.'}">
+        <fmt:message key="users.error.emailRequired" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Email address is already in use by another account.'}">
+        <fmt:message key="users.error.emailInUse" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Password must contain between 10 and 128 characters.'}">
+        <fmt:message key="users.error.passwordLength" bundle="${msg}"/>
+    </c:when>
+    <c:when test="${errorMessage eq 'Invalid department.'}">
+        <fmt:message key="users.error.invalidDepartment" bundle="${msg}"/>
+    </c:when>
+    <c:otherwise>
+        <fmt:message key="common.requestFailed" bundle="${msg}"/>
+    </c:otherwise>
+</c:choose>

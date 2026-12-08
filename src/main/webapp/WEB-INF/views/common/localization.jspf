@@ -1,0 +1,3 @@
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<fmt:setLocale value="${sessionScope.language eq 'ta' ? 'ta' : 'en'}" scope="page" />
+<fmt:setBundle basename="messages" var="msg" />
